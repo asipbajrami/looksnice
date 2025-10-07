@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Design Assistant</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>AI Design Assistant</h1>
+    </header>
+
+    <!-- API Key Section -->
+    <div id="apiKeySection" class="section">
+      <div class="api-key-header">
+        <h3>OpenAI API Key</h3>
+        <button id="showApiKeyBtn" class="btn-link" style="display: none;">Edit Key</button>
+      </div>
+      <div class="input-group">
+        <input 
+          type="password" 
+          id="apiKeyInput" 
+          placeholder="sk-..." 
+          class="input-field"
+        />
+        <button id="saveApiKeyBtn" class="btn btn-primary">Save</button>
+      </div>
+      <p class="hint">Get your API key from <a href="https://platform.openai.com/api-keys" target="_blank">OpenAI</a></p>
+    </div>
+
+    <!-- Element Selection Section -->
+    <div id="selectionSection" class="section">
+      <h3>1. Select Element</h3>
+      <div class="button-group">
+        <button id="startSelectionBtn" class="btn btn-secondary">
+          Select Element
+        </button>
+        <button id="selectAllBtn" class="btn btn-secondary">
+          Select All Page
+        </button>
+      </div>
+      <div id="selectedElementInfo" class="selected-card" style="display: none;">
+        <div class="selected-header">
+          <div class="selected-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="10" cy="10" r="8" stroke="#5ce1e6" stroke-width="2"/>
+              <path d="M6 10L9 13L14 7" stroke="#5ce1e6" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="selected-content">
+            <div class="selected-tag">
+              <span id="elementTag"></span>
+            </div>
+            <div class="selected-details" id="elementDetails"></div>
+          </div>
+        </div>
+        <button id="clearSelectionBtn" class="btn-clear-selection">
+          Change Selection
+        </button>
+      </div>
+    </div>
+
+    <!-- Design Prompt Section -->
+    <div id="promptSection" class="section">
+      <h3>2. Describe Changes</h3>
+      <textarea 
+        id="designPrompt" 
+        placeholder="E.g., Make this button larger with a gradient background from blue to purple, add rounded corners and a subtle shadow..."
+        class="textarea-field"
+        rows="4"
+      ></textarea>
+      
+      <div class="option-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="useVisualRef" class="checkbox-input">
+          <span class="checkbox-text">Include Visual Reference (Screenshot)</span>
+        </label>
+        <p class="option-hint">Uses AI vision to understand current design</p>
+      </div>
+      
+      <button id="generateDesignBtn" class="btn btn-primary" disabled>
+        Generate & Apply
+      </button>
+    </div>
+
+    <!-- Active Changes Section -->
+    <div id="activeChangesSection" class="section" style="display: none;">
+      <h3>Active Changes</h3>
+      <div id="changesInfo" class="changes-info">
+        <p id="changesCount">0 elements modified</p>
+      </div>
+      <div class="button-group">
+        <button id="revertBtn" class="btn btn-revert">
+          Revert All Changes
+        </button>
+        <button id="clearHistoryBtn" class="btn btn-secondary">
+          Clear & Start New
+        </button>
+      </div>
+    </div>
+
+    <!-- Status Messages -->
+    <div id="statusMessage" class="status-message" style="display: none;"></div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="spinner" style="display: none;">
+      <div class="spinner-circle"></div>
+      <p>Generating design...</p>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
+

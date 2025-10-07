@@ -1,0 +1,23 @@
+{
+  "name": "ai-design-assistant",
+  "version": "1.0.0",
+  "description": "Chrome extension that uses AI to redesign HTML elements based on natural language descriptions",
+  "author": "",
+  "license": "MIT",
+  "keywords": [
+    "chrome-extension",
+    "ai",
+    "openai",
+    "design",
+    "css",
+    "web-design"
+  ],
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "scripts": {
+    "package": "zip -r ai-design-assistant.zip . -x '*.git*' -x 'node_modules/*' -x '.DS_Store' -x '*.pem'"
+  }
+}
+
